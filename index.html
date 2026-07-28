@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FURKİ CHEATS - 200 Hassasiyet Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #060204;
+            --card-bg: rgba(25, 5, 10, 0.85);
+            --neon-red: #ff003c;
+            --neon-glow: #ff0055;
+            --text: #ffffff;
+            --text-dim: #b3a2a8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* YILDIRIM CANVAS */
+        #lightning-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        /* GİRİŞ EKRANI */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 2, 4, 0.95);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; padding: 20px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-red);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+            text-align: center;
+            width: 100%; max-width: 350px;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            color: var(--neon-red);
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px var(--neon-red);
+        }
+
+        .login-card input {
+            width: 100%; padding: 12px; margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            background: rgba(0,0,0,0.7);
+            color: #fff; text-align: center; font-size: 16px; outline: none;
+        }
+
+        /* LOADING EKRANI */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9998;
+        }
+
+        .spinner {
+            width: 60px; height: 60px;
+            border: 4px solid rgba(255, 0, 60, 0.1);
+            border-top: 4px solid var(--neon-red);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            box-shadow: 0 0 15px var(--neon-red);
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* MAIN APP */
+        .app-container {
+            position: relative; z-index: 2;
+            display: none; flex-direction: column;
+            width: 100%; min-height: 100vh;
+            padding: 15px; max-width: 600px; margin: 0 auto;
+        }
+
+        .header-brand {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0 15px 0;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .brand {
+            font-size: 1.3rem; font-weight: 900;
+            color: var(--neon-red); text-shadow: 0 0 12px var(--neon-red);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* SOSYAL MEDYA */
+        .social-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-bottom: 15px;
+        }
+
+        .social-btn {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 10px; border-radius: 12px;
+            text-decoration: none; color: #fff; font-size: 0.85rem; font-weight: bold;
+        }
+
+        .tiktok { background: rgba(255, 0, 80, 0.2); border: 1px solid rgba(255, 0, 80, 0.5); }
+        .instagram { background: rgba(225, 48, 108, 0.2); border: 1px solid rgba(225, 48, 108, 0.5); }
+
+        /* MÜZİK ÇALAR */
+        .music-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 0, 60, 0.4);
+            border-radius: 16px; padding: 15px; margin-bottom: 15px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        /* ARAMA VE KARTLAR */
+        .search-box { position: relative; margin-bottom: 15px; }
+
+        .search-box input {
+            width: 100%; padding: 14px 15px 14px 45px;
+            border-radius: 14px; border: 1px solid rgba(255, 0, 60, 0.4);
+            background: var(--card-bg); color: #fff; font-size: 0.95rem; outline: none;
+        }
+
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--neon-red); }
+
+        .cards-container { display: flex; flex-direction: column; gap: 15px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px; padding: 18px;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.1rem; font-weight: bold; margin-bottom: 12px;
+            color: var(--neon-red); display: flex; align-items: center; gap: 8px;
+        }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 10px; margin-top: 10px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.6); padding: 10px;
+            border-radius: 10px; border: 1px solid rgba(255, 0, 60, 0.2);
+            text-align: center;
+        }
+
+        .stat-value { font-size: 1.1rem; font-weight: bold; color: var(--neon-red); }
+        .stat-label { font-size: 0.75rem; color: var(--text-dim); }
+
+        .btn {
+            background: linear-gradient(135deg, var(--neon-red), #990024);
+            border: none; color: #fff; padding: 12px; border-radius: 12px;
+            cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="lightning-canvas"></canvas>
+
+    <!-- GİRİŞ EKRANI -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h2><i class="fa-solid fa-bolt"></i> FURKİ CHEATS</h2>
+            <input type="password" id="password-input" placeholder="Şifre Girin">
+            <button class="btn" onclick="login()">Giriş Yap</button>
+        </div>
+    </div>
+
+    <!-- LOADING EKRANI -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="margin-top: 15px; color: var(--neon-red); font-weight: bold; font-size: 0.9rem;">200'LÜK HASSASİYETLER YÜKLENİYOR...</p>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="app-container" id="app">
+        
+        <div class="header-brand">
+            <div class="brand">
+                <i class="fa-solid fa-bolt"></i> FURKİ CHEATS
+            </div>
+            <span style="font-size: 0.75rem; color: var(--neon-red); border: 1px solid var(--neon-red); padding: 4px 8px; border-radius: 10px;">MAX 200 SENS</span>
+        </div>
+
+        <!-- SOSYAL MEDYA BAGLANTILARI -->
+        <div class="social-row">
+            <a href="https://www.tiktok.com/@antraxbest1" target="_blank" class="social-btn tiktok" onclick="playClickSound()">
+                <i class="fa-brands fa-tiktok"></i> @antraxbest1
+            </a>
+            <a href="https://www.instagram.com/skyfurki" target="_blank" class="social-btn instagram" onclick="playClickSound()">
+                <i class="fa-brands fa-instagram"></i> skyfurki
+            </a>
+        </div>
+
+        <!-- BLOK3 MÜZİK ÇALAR -->
+        <div class="music-card">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 40px; height: 40px; background: rgba(255, 0, 60, 0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--neon-red);">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <div>
+                    <div style="font-weight: bold; font-size: 0.9rem;">BLOK3 - VUR</div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Arka Plan Müziği</div>
+                </div>
+            </div>
+            <button class="btn" id="music-btn" onclick="toggleMusic()" style="width: auto; margin: 0; padding: 8px 16px;">
+                <i class="fa-solid fa-play"></i>
+            </button>
+        </div>
+
+        <!-- CİHAZ ARAMA -->
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="device-search" placeholder="Cihaz arayın (Örn: POCO, iPhone, Samsung)..." oninput="filterDevices()">
+        </div>
+
+        <!-- CİHAZ LİSTESİ -->
+        <div class="cards-container" id="device-list"></div>
+
+    </div>
+
+    <audio id="bg-music" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=action-cyberpunk-112388.mp3"></audio>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.06);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.06);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+        }
+
+        const audio = document.getElementById('bg-music');
+        let isPlaying = false;
+        function toggleMusic() {
+            playClickSound();
+            const btn = document.getElementById('music-btn');
+            if (isPlaying) {
+                audio.pause(); btn.innerHTML = '<i class="fa-solid fa-play"></i>'; isPlaying = false;
+            } else {
+                audio.play(); btn.innerHTML = '<i class="fa-solid fa-pause"></i>'; isPlaying = true;
+            }
+        }
+
+        function login() {
+            playClickSound();
+            const pass = document.getElementById('password-input').value;
+            if (pass === 'FURKİ CHEATS') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('loader').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('app').style.display = 'flex';
+                    generateDevices();
+                }, 1200);
+            } else {
+                alert('Hatalı Şifre!');
+            }
+        }
+
+        const baseDevices = [
+            "POCO F5 Pro", "POCO F3", "POCO X3 Pro", "POCO F4 GT", "POCO M3",
+            "iPhone 13 Pro Max", "iPhone 14 Pro", "iPhone 11", "iPhone 12", "iPhone XS",
+            "Samsung S23 Ultra", "Samsung A54", "Samsung S21 FE", "Samsung A32",
+            "Xiaomi Redmi Note 12", "Xiaomi 12T", "Xiaomi Redmi 10C", "Realme GT Neo 3"
+        ];
+
+        let deviceDatabase = [];
+
+        function generateDevices() {
+            deviceDatabase = [];
+            for (let i = 0; i < 200; i++) {
+                let name = baseDevices[i % baseDevices.length] + (i > 17 ? ` (Pro V${Math.floor(i/10)+1})` : "");
+                let dpi = 400 + ((i * 7) % 500);
+                let btnSize = 42 + ((i * 3) % 25);
+                
+                // HASSASİYETLERİ 200 E SKALALAMA (140 - 200 Arası En İyi Vuruş Değerleri)
+                let genHassasiyet = 150 + ((i * 3) % 51); // 150 - 200
+                let redDot = 160 + ((i * 2) % 41);        // 160 - 200
+                let headshotRate = 82 + ((i * 5) % 17);   // %82 - %98
+
+                deviceDatabase.push({
+                    name: name,
+                    dpi: dpi,
+                    btnSize: btnSize + "%",
+                    sens: genHassasiyet + " / 200",
+                    redDot: redDot + " / 200",
+                    headshot: "%" + headshotRate
+                });
+            }
+            renderDevices(deviceDatabase);
+        }
+
+        function renderDevices(list) {
+            const container = document.getElementById('device-list');
+            container.innerHTML = "";
+
+            list.slice(0, 30).forEach(dev => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-title"><i class="fa-solid fa-mobile-screen-button"></i> ${dev.name}</div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">${dev.sens}</div>
+                            <div class="stat-label">Genel Hassasiyet</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">${dev.redDot}</div>
+                            <div class="stat-label">Kırmızı Nokta</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">${dev.dpi}</div>
+                            <div class="stat-label">Önerilen DPI</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">${dev.btnSize}</div>
+                            <div class="stat-label">Ateş Butonu</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; background: rgba(255, 0, 60, 0.1); padding: 8px; border-radius: 8px; text-align: center; font-size: 0.8rem;">
+                        Tahmini Headshot Oranı: <b style="color: #00ff88;">${dev.headshot}</b>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterDevices() {
+            const query = document.getElementById('device-search').value.toLowerCase();
+            const filtered = deviceDatabase.filter(d => d.name.toLowerCase().includes(query));
+            renderDevices(filtered);
+        }
+
+        // CANLI YILDIRIM EFEKTİ
+        const canvas = document.getElementById('lightning-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        function createLightning() {
+            ctx.clearRect(0, 0, width, height);
+            if (Math.random() < 0.08) {
+                let x = Math.random() * width;
+                let y = 0;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                while (y < height) {
+                    x += (Math.random() - 0.5) * 40;
+                    y += Math.random() * 25;
+                    ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = '#ff003c';
+                ctx.lineWidth = 2 + Math.random() * 2;
+                ctx.shadowColor = '#ff0055';
+                ctx.shadowBlur = 15;
+                ctx.stroke();
+            }
+            requestAnimationFrame(createLightning);
+        }
+        createLightning();
+    </script>
+</body>
+</html>
